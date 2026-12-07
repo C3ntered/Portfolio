@@ -9,7 +9,7 @@ technologies:
   - NumPy
   - Autodesk Inventor
 featured: false
-image: /assets/images/truss.png
+image: /assets/images/Truss.png
 imagealt: Conceptual Warren truss schematic with pin and roller supports and a 12 m span
 ---
 
