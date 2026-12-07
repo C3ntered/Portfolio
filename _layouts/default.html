@@ -22,6 +22,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Merriweather:opsz,wght@18..144,400..700&display=swap">
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+
+  {% if page.math %}
+  <style>
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 0.35rem 0; }
+    td mjx-container { margin: 0 !important; }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$', '$']] },
+      startup: {
+        ready: function () {
+          document.querySelectorAll('script[type^="math/tex"]').forEach(function (node) {
+            const display = node.type.includes('mode=display');
+            const span = document.createElement(display ? 'div' : 'span');
+            span.textContent = (display ? '\\[' : '\\(') + node.textContent + (display ? '\\]' : '\\)');
+            node.replaceWith(span);
+          });
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  {% endif %}
 </head>
 
 <body>
