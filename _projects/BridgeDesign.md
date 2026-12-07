@@ -1,5 +1,6 @@
 ---
 layout: project
+math: true
 title: Bridge Design
 description: Comparative structural analysis of Warren and Pratt pedestrian trusses using hand calculations, Python, and numerical equilibrium.
 technologies:
@@ -92,14 +93,14 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $N_i$ | Actual member force | N |
-| $n_i$ | Virtual member force coefficient | Dimensionless |
-| $L_i$ | Member length | mm |
-| $q_i$ | Symmetry multiplier | Dimensionless |
-| $A$ | Cross-sectional area | mm² |
-| $E$ | Young's modulus | MPa |
-| $\delta$ | Midspan deflection | mm |
-| $m$ | Number of representative members | Dimensionless |
+| $$N_i$$ | Actual member force | N |
+| $$n_i$$ | Virtual member force coefficient | Dimensionless |
+| $$L_i$$ | Member length | mm |
+| $$q_i$$ | Symmetry multiplier | Dimensionless |
+| $$A$$ | Cross-sectional area | mm² |
+| $$E$$ | Young's modulus | MPa |
+| $$\delta$$ | Midspan deflection | mm |
+| $$m$$ | Number of representative members | Dimensionless |
 
 **Results**
 
@@ -135,14 +136,14 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $\rho$ | Material density | kg/m³ |
-| $A$ | Cross-sectional area | mm² |
-| $L_i$ | Member length | mm |
-| $q_i$ | Symmetry multiplier | Dimensionless |
-| $m_i$ | Mass of represented members | kg |
-| $m$ | Number of representative members | Dimensionless |
-| $m_{\text{truss}}$ | Single truss mass | kg |
-| $m_{\text{bridge}}$ | Combined truss mass | kg |
+| $$\rho$$ | Material density | kg/m³ |
+| $$A$$ | Cross-sectional area | mm² |
+| $$L_i$$ | Member length | mm |
+| $$q_i$$ | Symmetry multiplier | Dimensionless |
+| $$m_i$$ | Mass of represented members | kg |
+| $$m$$ | Number of representative members | Dimensionless |
+| $$m_{\text{truss}}$$ | Single truss mass | kg |
+| $$m_{\text{bridge}}$$ | Combined truss mass | kg |
 
 **Results**
 
@@ -171,9 +172,9 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $W$ | Structural self-weight | N |
-| $m_{\text{truss}}$ | Single truss mass | kg |
-| $g$ | Gravitational acceleration | m/s² |
+| $$W$$ | Structural self-weight | N |
+| $$m_{\text{truss}}$$ | Single truss mass | kg |
+| $$g$$ | Gravitational acceleration | m/s² |
 
 **Results**
 
@@ -205,13 +206,13 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $W_i$ | Individual member self-weight | N |
-| $\rho$ | Material density | kg/m³ |
-| $A$ | Cross-sectional area | mm² |
-| $L_i$ | Individual member length | mm |
-| $g$ | Gravitational acceleration | m/s² |
-| $C(j)$ | Set of members connected to joint j | — |
-| $P_{w,j}$ | Self-weight load at joint j | N |
+| $$W_i$$ | Individual member self-weight | N |
+| $$\rho$$ | Material density | kg/m³ |
+| $$A$$ | Cross-sectional area | mm² |
+| $$L_i$$ | Individual member length | mm |
+| $$g$$ | Gravitational acceleration | m/s² |
+| $$C(j)$$ | Set of members connected to joint j | — |
+| $$P_{w,j}$$ | Self-weight load at joint j | N |
 
 **Results**
 
@@ -245,11 +246,11 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $P_j$ | Combined load at joint j | N |
-| $P_{p,j}$ | Pedestrian load at joint j | N |
-| $P_{w,j}$ | Self-weight load at joint j | N |
-| $J$ | Total number of joints | Dimensionless |
-| $P_{\text{total}}$ | Total applied load per truss | N |
+| $$P_j$$ | Combined load at joint j | N |
+| $$P_{p,j}$$ | Pedestrian load at joint j | N |
+| $$P_{w,j}$$ | Self-weight load at joint j | N |
+| $$J$$ | Total number of joints | Dimensionless |
+| $$P_{\text{total}}$$ | Total applied load per truss | N |
 
 **Results**
 
@@ -288,11 +289,11 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $x_1,y_1$ | Starting joint coordinates | mm |
-| $x_2,y_2$ | Ending joint coordinates | mm |
-| $L_i$ | Member length | mm |
-| $c_i$ | Horizontal direction coefficient | Dimensionless |
-| $s_i$ | Vertical direction coefficient | Dimensionless |
+| $$x_1,y_1$$ | Starting joint coordinates | mm |
+| $$x_2,y_2$$ | Ending joint coordinates | mm |
+| $$L_i$$ | Member length | mm |
+| $$c_i$$ | Horizontal direction coefficient | Dimensionless |
+| $$s_i$$ | Vertical direction coefficient | Dimensionless |
 
 **Representative Results**
 
@@ -341,16 +342,16 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $N_i$ | Unknown axial member force | N |
-| $c_i$ | Horizontal direction coefficient | Dimensionless |
-| $s_i$ | Vertical direction coefficient | Dimensionless |
-| $\epsilon_{ji}$ | Member orientation sign at joint j | Dimensionless |
-| $R_{x,j}$ | Horizontal support reaction at joint j | N |
-| $R_{y,j}$ | Vertical support reaction at joint j | N |
-| $P_j$ | Applied downward joint load | N |
-| $\mathbf{A}$ | Equilibrium coefficient matrix | Dimensionless |
-| $\mathbf{x}$ | Unknown member forces and reactions | N |
-| $\mathbf{b}$ | External load vector | N |
+| $$N_i$$ | Unknown axial member force | N |
+| $$c_i$$ | Horizontal direction coefficient | Dimensionless |
+| $$s_i$$ | Vertical direction coefficient | Dimensionless |
+| $$\epsilon_{ji}$$ | Member orientation sign at joint j | Dimensionless |
+| $$R_{x,j}$$ | Horizontal support reaction at joint j | N |
+| $$R_{y,j}$$ | Vertical support reaction at joint j | N |
+| $$P_j$$ | Applied downward joint load | N |
+| $$\mathbf{A}$$ | Equilibrium coefficient matrix | Dimensionless |
+| $$\mathbf{x}$$ | Unknown member forces and reactions | N |
+| $$\mathbf{b}$$ | External load vector | N |
 
 Each joint contributes two equilibrium equations, while
 each structural member and support reaction contributes
@@ -396,9 +397,9 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $\mathbf{b}$ | External load vector | N |
-| $P_j$ | Downward load magnitude at joint j | N |
-| $J$ | Total number of joints | Dimensionless |
+| $$\mathbf{b}$$ | External load vector | N |
+| $$P_j$$ | Downward load magnitude at joint j | N |
+| $$J$$ | Total number of joints | Dimensionless |
 
 Downward external loads are transferred to the right-hand
 side of the equilibrium equations, resulting in positive
@@ -440,10 +441,10 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $\mathbf{A}$ | Equilibrium coefficient matrix | Dimensionless |
-| $\mathbf{x}$ | Member force and reaction vector | N |
-| $\mathbf{b}$ | External load vector | N |
-| $\mathbf{r}$ | Equilibrium residual vector | N |
+| $$\mathbf{A}$$ | Equilibrium coefficient matrix | Dimensionless |
+| $$\mathbf{x}$$ | Member force and reaction vector | N |
+| $$\mathbf{b}$$ | External load vector | N |
+| $$\mathbf{r}$$ | Equilibrium residual vector | N |
 
 The system of equations is solved directly using NumPy's
 linear algebra solver without explicitly calculating
@@ -490,11 +491,11 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $N_i$ | Updated axial member force | N |
-| $A$ | Cross-sectional area | mm² |
-| $\sigma_i$ | Axial member stress | MPa |
-| $\sigma_y$ | Material yield strength | MPa |
-| $FS_{y,i}$ | Yield factor of safety | Dimensionless |
+| $$N_i$$ | Updated axial member force | N |
+| $$A$$ | Cross-sectional area | mm² |
+| $$\sigma_i$$ | Axial member stress | MPa |
+| $$\sigma_y$$ | Material yield strength | MPa |
+| $$FS_{y,i}$$ | Yield factor of safety | Dimensionless |
 
 **Results**
 
@@ -529,13 +530,13 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $P_{cr,i}$ | Critical buckling load | N |
-| $E$ | Young's modulus | MPa |
-| $I$ | Cross-sectional second moment of area | mm⁴ |
-| $K$ | Effective length factor | Dimensionless |
-| $L_i$ | Member length | mm |
-| $N_i$ | Compressive member force | N |
-| $FS_{b,i}$ | Buckling factor of safety | Dimensionless |
+| $$P_{cr,i}$$ | Critical buckling load | N |
+| $$E$$ | Young's modulus | MPa |
+| $$I$$ | Cross-sectional second moment of area | mm⁴ |
+| $$K$$ | Effective length factor | Dimensionless |
+| $$L_i$$ | Member length | mm |
+| $$N_i$$ | Compressive member force | N |
+| $$FS_{b,i}$$ | Buckling factor of safety | Dimensionless |
 
 An effective length factor of K = 1 is assumed for
 idealized pinned-pinned member conditions. Buckling
@@ -576,14 +577,14 @@ $$
 
 | Symbol | Description | Units |
 |:---:|:---|:---:|
-| $N_{i,\text{updated}}$ | Updated actual member force | N |
-| $n_i$ | Virtual member force coefficient | Dimensionless |
-| $L_i$ | Member length | mm |
-| $q_i$ | Symmetry multiplier | Dimensionless |
-| $A$ | Cross-sectional area | mm² |
-| $E$ | Young's modulus | MPa |
-| $m$ | Number of representative members | Dimensionless |
-| $\delta_{\text{updated}}$ | Updated midspan deflection | mm |
+| $$N_{i,\text{updated}}$$ | Updated actual member force | N |
+| $$n_i$$ | Virtual member force coefficient | Dimensionless |
+| $$L_i$$ | Member length | mm |
+| $$q_i$$ | Symmetry multiplier | Dimensionless |
+| $$A$$ | Cross-sectional area | mm² |
+| $$E$$ | Young's modulus | MPa |
+| $$m$$ | Number of representative members | Dimensionless |
+| $$\delta_{\text{updated}}$$ | Updated midspan deflection | mm |
 
 **Results**
 
