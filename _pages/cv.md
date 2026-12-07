@@ -11,47 +11,47 @@ permalink: /cv/
 ---
 
 ## Objective
-One or two sentences: what you are studying, and what you are looking for next.
+I am studying Mechanical engineering with the hopes of pursuing a career in R&D and/or robotics.
 
 ---
 
 ## Education
 - **Cornell University**  
   *Bachelor of Science in Mechanical and Aerospace Engineering*  
-  Graduation: Month, Year
+  Graduation: May, 2029
 
 ---
 
 ## Skills
-- **Software:** Autodesk Fusion 360, SolidWorks, ANSYS  
-- **Programming:** Python, MATLAB  
-- **Tools:** 3D Printing, Laser Cutting  
+- **Software:** Autodesk Fusion 360, Inventor, ANSYS  
+- **Programming:** Python, MATLAB, Java 
+- **Tools:** 3D Printing
 
 ---
 
 ## Projects
-- **Project title**:  
-  *One line about what it was*  
-  - What you did  
-  - What came of it  
+- **Cambio Card Game**:  
+  *An online card game of memory and skill*  
+  - I programmed a large scale game requiring a lot of background logic to occur. I also used AI models like Codex, Claude Code and Google Jules to help debug and write parts of the code I was unable to fix or fully complete.
+  - A fully scaled game that you can play, along with a lot of learning of web and game developement for me. 
 
 ---
 
 ## Work Experience
-- **Company name, Intern**  
-  Month, Year to Month, Year  
-  - What you worked on  
-  - What came of it  
+- **Huncilmans and Son, Intern**  
+  June, 2026 to August, 2026  
+  - I worked as the sole mechanical engineering intern, helping with industrial redesign. 
+  - I became strong with Autodesk Inventor and drawings as I had to visualize a design, generate a sketch and drawing, then share it to managers of the shop for redesign. Once a design was complete I had to share the BOM and help the handymen understand what my drawing was asking for.
 
 ---
 
 ## Achievements & Certifications
-- Certification, issuing organization, year  
+- Red Cross Certified, Exp 2027 
 
 ---
 
 ## Extracurricular Activities
-- Member of a club or project team  
+- Member of Cornell Entertainment and Design Club
 
 ---
 
