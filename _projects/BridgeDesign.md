@@ -46,9 +46,13 @@ The analysis assumes two identical side trusses sharing the pedestrian load equa
 1. **Concept screening:** Compare truss geometries, material requirements, and fabrication complexity; select Warren and Pratt configurations for analysis.
 2. **Hand calculations:** Establish geometry, check static determinacy, calculate support reactions and axial member forces, and evaluate material selection, buckling, and deflection using virtual work.
 3. **Computational analysis:** Use Python and NumPy to incorporate member self-weight, assemble the joint equilibrium matrix, solve for updated forces, and evaluate stress, buckling, and deflection.
-4. **Design selection:** Compare performance and material efficiency, then use the selected geometry as the basis for a planned CAD assembly in Autodesk Inventor.
+4. **Design selection:** Compare performance and material efficiency, then visualize the selected geometry in a conceptual CAD assembly.
 
-[View handwritten calculations (PDF)]({{ '/assets/Calcs/HandCalculations.pdf' | relative_url }})
+<div class="d-flex flex-wrap gap-2 my-3">
+  <a class="btn btn-outline-secondary" href="{{ '/assets/Calcs/HandCalculations.pdf' | relative_url }}"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Handwritten calculations</a>
+  <a class="btn btn-outline-secondary" href="https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/calcs.py"><i class="bi bi-github" aria-hidden="true"></i> View Python source</a>
+  <a class="btn btn-outline-secondary" href="{{ '/assets/Calcs/calcs.py' | relative_url }}" download="calcs.py"><i class="bi bi-download" aria-hidden="true"></i> Download Python script</a>
+</div>
 
 ## Results at a glance
 
@@ -61,6 +65,10 @@ The analysis assumes two identical side trusses sharing the pedestrian load equa
 | Updated midspan deflection | 3.795 mm | 4.218 mm | ≤ 25 mm |
 
 Both designs meet the modeled requirements. Buckling, rather than yielding or deflection, governs the comparison.
+
+## CAD assembly and design visualization
+
+I developed a conceptual three-dimensional CAD assembly of the selected Warren truss to visualize the two parallel side trusses, triangular member arrangement, and transverse connections. The model illustrates the intended structural geometry rather than detailed connection or fabrication design.
 
 ## Computational methodology and detailed results
 
@@ -652,7 +660,7 @@ The Pratt configuration provides a higher minimum buckling factor of safety (2.6
 
 This is a coursework-level preliminary design, not a construction-ready bridge. The analysis assumes ideal pin joints, axial member forces, equal load sharing between the side trusses, and pinned-pinned Euler buckling. The reported mass covers the two modeled trusses rather than the complete bridge. Decking, connections, transverse bracing, out-of-plane stability, local buckling, and other load cases require further evaluation before a real structure could be designed or fabricated.
 
-The next step is to develop the CAD assembly and investigate connection details and three-dimensional stability.
+The next step is to refine the conceptual CAD assembly and investigate connection details and three-dimensional stability.
 
 ## AI usage and disclosure
 
