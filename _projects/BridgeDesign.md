@@ -41,7 +41,7 @@ As part of my statics and mechanics of materials coursework at Cornell Universit
 
 The analysis assumes two identical side trusses sharing the pedestrian load equally, giving 15 kN per truss before self-weight is included.
 
-## Engineering approach
+## Plan
 
 1. **Concept screening:** Compare truss geometries, material requirements, and fabrication complexity; select Warren and Pratt configurations for analysis.
 2. **Hand calculations:** Establish geometry, check static determinacy, calculate support reactions and axial member forces, and evaluate material selection, buckling, and deflection using virtual work.
@@ -54,7 +54,7 @@ The analysis assumes two identical side trusses sharing the pedestrian load equa
   <a class="btn btn-outline-secondary" href="{{ '/assets/Calcs/calcs.py' | relative_url }}" download="calcs.py"><i class="bi bi-download" aria-hidden="true"></i> Download Python script</a>
 </div>
 
-## Results at a glance
+## Results
 
 | Performance metric | Warren | Pratt | Requirement |
 |:---|---:|---:|:---|
@@ -65,10 +65,6 @@ The analysis assumes two identical side trusses sharing the pedestrian load equa
 | Updated midspan deflection | 3.795 mm | 4.218 mm | ≤ 25 mm |
 
 Both designs meet the modeled requirements. Buckling, rather than yielding or deflection, governs the comparison.
-
-## CAD assembly and design visualization
-
-I developed a conceptual three-dimensional CAD assembly of the selected Warren truss to visualize the two parallel side trusses, triangular member arrangement, and transverse connections. The model illustrates the intended structural geometry rather than detailed connection or fabrication design.
 
 ## Computational methodology and detailed results
 
