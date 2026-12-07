@@ -52,3 +52,21 @@ The original structural anaylsis was conducted by hand to establish the geometry
 The document contains FBDs, member force calculations, material comparisions, cross-sectional area parameters, buckling anaylsys and virtual work.
 
 [View Handwritten Calculations](assets/Calcs/HandCalculations.pdf)
+
+Next a computaitional model was created using Python and NumPY to automate the calculations and factor in the self-weight of each trss. THe following section will have the general eqauions, computational methodology and the results given and used to figure out the structural performaces.
+
+**Preliminary Defelction**
+PurposeL Determine the preliminary midspan delefection of the truss configurations under 30KN of load using the actual and virtual member forces.
+
+Equation: 
+\[
+\delta=\sum_{i=1}^{m}\frac{N_i n_i L_i q_i}{AE}
+\]
+
+\(N_i\)	Actual member force	N
+\(n_i\)	Virtual member force coefficient	Dimensionless
+\(L_i\)	Member length	mm
+\(q_i\)	Symmetrical member quantity	Dimensionless
+\(A\)	Cross-sectional area	mm²
+\(E\)	Young's modulus	MPa
+\(\delta\)	Midspan deflection	mm
