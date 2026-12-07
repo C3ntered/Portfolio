@@ -1,61 +1,72 @@
 ---
 layout: project
 title: Bridge Design
-description: Small scale bridge design using information we learned from my statics and mechanics class.
+description: Comparative structural analysis of Warren and Pratt pedestrian trusses using hand calculations, Python, and numerical equilibrium.
 technologies:
-  - Autodesk Fusion
-featured: false   # change to true to always show this project on your home page
-image: /assets/images/radio-machine-cad.jpg
-imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
+  - Structural Mechanics
+  - Python
+  - NumPy
+  - Autodesk Inventor
+featured: false
+image: /assets/images/bridge-warren-schematic.svg
+imagealt: Conceptual Warren truss schematic with pin and roller supports and a 12 m span
 ---
 
-For my statics and mechanics class we were asked to compare bridge types, and figure out what bridge design would be the best to create. 
+## Project overview
 
-**We were given:**
-Bridge Span: 12 m
-Truss Height 2.0-3.0 m
-Bridge Width: 2.0 m
-Max Vertical Load 30 kN
-Minimum FOS: 2.0
-Max Allowable Deflection: 25 mm
-Types of Support: Pin and Roller
-Structural Configuration: Planar, Pin-jointed Truss
+As part of my statics and mechanics of materials coursework at Cornell University, I evaluated two planar truss configurations for a 12 m pedestrian bridge. I combined hand calculations with a Python-based structural model to compare material efficiency, axial stress, Euler buckling, and midspan deflection under pedestrian loading and truss self-weight.
 
-We were told to find a bridge system that can safely handle all 30kN of vertical load that could meet the minimum FOS and maximum deflection amount.
+**Outcome:** I selected the Warren truss because it met the modeled requirements with fewer members, lower structural mass, and less midspan deflection than the Pratt alternative.
 
-Plan:
-**Handwritten:**
-I will first make preliminary sketches of different truss systems and compare them. I am specifically comparing structural characteristics, material requirements and manufacturing complexity. Once I have selected the two most promising configurations I will establish their geometries, joint positions, member lengths and supports.
+| Key result | Selected Warren design |
+|:---|---:|
+| Applied pedestrian load (bridge) | 30 kN |
+| Combined mass of two side trusses | 152.194 kg |
+| Minimum buckling factor of safety | 2.379 |
+| Midspan deflection with self-weight | 3.795 mm |
 
-I will then evaluate their static determinacy and figure out the distribution of pedestrian loading. Using global equilibrium and the method of joints, I will calculate the support reactions and internal member forces. 
+## Design requirements
 
-Then I will compare different types of metals based on their mechanical properties which includes, specific strength and stiffness. Once I have chosen the one I believe to be best I will determine a good cross-sectional area using axial stress and Euler buckling equations.
+| Parameter | Requirement |
+|:---|:---|
+| Bridge span | 12 m |
+| Truss height | 2.0–3.0 m |
+| Bridge width | 2.0 m |
+| Pedestrian load | 30 kN |
+| Minimum factor of safety | 2.0 |
+| Maximum allowable deflection | 25 mm |
+| Supports | Pin and roller |
+| Structural configuration | Planar, pin-jointed truss |
 
-Finally I will use the virtual work equations and determine the virtual member forces required for the midspan deflection.
+The analysis assumes two identical side trusses sharing the pedestrian load equally, giving 15 kN per truss before self-weight is included.
 
-**Computational Analysis - Python**
-I will write a python script to evaluate midspan deflection and using the previously calculated actual and virtual member forces. I will then calculate the structural mass, self-weight, and the new joint loads.
+## Engineering approach
 
-Using the joint coordinates, member connectivity and directional coefficients, I will construct an equilibrium matrix and external load vector for each truss configuration. Using linear algebra will be helpful to determine the new internal member forces and support reactions.
+1. **Concept screening:** Compare truss geometries, material requirements, and fabrication complexity; select Warren and Pratt configurations for analysis.
+2. **Hand calculations:** Establish geometry, check static determinacy, calculate support reactions and axial member forces, and evaluate material selection, buckling, and deflection using virtual work.
+3. **Computational analysis:** Use Python and NumPy to incorporate member self-weight, assemble the joint equilibrium matrix, solve for updated forces, and evaluate stress, buckling, and deflection.
+4. **Design selection:** Compare performance and material efficiency, then use the selected geometry as the basis for a planned CAD assembly in Autodesk Inventor.
 
-I will use these updates forces to recalculate the axial stress, yield and buckling FOS, and midspan deflection. I will calculate numerical consistency through matrix rank, force symmetry, support reactions and equilibrium residuals.
+[View handwritten calculations (PDF)]({{ '/assets/Calcs/HandCalculations.pdf' | relative_url }})
 
-**Design Selection and Development**
-Using these numbers and data I will compare the two configurations, and choose which one performs well in more categories.
+## Results at a glance
 
-Once that has occured I will create a mockup design to be view in a CAD assembly using Autodesk Inventor.
+| Performance metric | Warren | Pratt | Requirement |
+|:---|---:|---:|:---|
+| Members per truss | 15 | 29 | — |
+| Combined truss mass | 152.194 kg | 213.702 kg | — |
+| Minimum yield factor of safety | 16.447 | 16.083 | ≥ 2.0 |
+| Minimum buckling factor of safety | 2.379 | 2.661 | ≥ 2.0 |
+| Updated midspan deflection | 3.795 mm | 4.218 mm | ≤ 25 mm |
 
+Both designs meet the modeled requirements. Buckling, rather than yielding or deflection, governs the comparison.
 
-**Solve**
-The original structural analysis was conducted by hand to establish the geometry, loading conditions, material choice and feasibility of structural design and truss configuration. 
+## Computational methodology and detailed results
 
-The document contains FBDs, member force calculations, material comparisions, cross-sectional area parameters, buckling anaylsys and virtual work.
+The model stores joint coordinates, member connectivity, material properties, and loads in Python dictionaries. These inputs are used to construct and solve the equilibrium equations and evaluate each member. The following sections document the equations, variable definitions, and reported numerical results.
 
-[View Handwritten Calculations](assets/Calcs/HandCalculations.pdf)
+### 1. Material and Cross-Sectional Properties
 
-Next a computational model was created using Python and NumPy to automate the calculations and factor in the self-weight of each trss. THe following section will have the general equations, computational methodology and the results given and used to figure out the structural performaces. All previously information and future information about the trusses were stored in dictionaries allowing for functions to be written based off of global data.
-
-**Material and Cross-Sectional Properties**
 
 | Parameter | Value |
 |:---|:---:|
@@ -69,12 +80,11 @@ Next a computational model was created using Python and NumPy to automate the ca
 | Second Moment of Area | 282,152 mm⁴ |
 | Effective Length Factor | 1.0 |
 
-**Preliminary Deflection**
-**Purpose:**
+### 2. Preliminary Deflection
 
-Determine the preliminary midspan deflection of the truss configurations under 30kN of load using the actual and virtual member forces.
+Determine the preliminary midspan deflection of the truss configurations under 30 kN of load using the actual and virtual member forces.
 
-**Equation:**
+**Equation**
 
 $$
 \delta = \sum_{i=1}^{m}\frac{N_i n_i L_i q_i}{AE}
@@ -91,26 +101,25 @@ $$
 | $\delta$ | Midspan deflection | mm |
 | $m$ | Number of representative members | Dimensionless |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---:|:---|:---:|
-| Midspan Deflection | 3.606mm | 3.915mm |
-| Allowable Deflection | 25.000mm | 25.000mm | 
+| Midspan Deflection | 3.606 mm | 3.915 mm |
+| Allowable Deflection | 25.000 mm | 25.000 mm | 
 | Satisfied | Yes | Yes |
 
-**Discussion:**
+**Discussion**
 
 Both trusses satisfy the midspan deflection requirement.
 
-**Structural Mass**
+### 3. Structural Mass
 
-**Purpose:**
 
 Determine the structural mass of each truss configuration
 for self-weight calculations and material comparison.
 
-**Equations:**
+**Equations**
 
 $$
 m_i = \frac{\rho A L_i q_i}{10^9}
@@ -135,7 +144,7 @@ $$
 | $m_{\text{truss}}$ | Single truss mass | kg |
 | $m_{\text{bridge}}$ | Combined truss mass | kg |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -143,19 +152,18 @@ $$
 | Single Truss Mass | 76.097 kg | 106.851 kg |
 | Combined Truss Mass | 152.194 kg | 213.702 kg |
 
-**Discussion:**
+**Discussion**
 
 The Warren configuration requires 28.8% less structural
 member mass than the Pratt configuration.
 
-**Self-Weight**
+### 4. Self-Weight
 
-**Purpose:**
 
 Determine the gravitational load produced by the structural
 members of each truss configuration.
 
-**Equation:**
+**Equation**
 
 $$
 W = m_{\text{truss}}g
@@ -167,26 +175,25 @@ $$
 | $m_{\text{truss}}$ | Single truss mass | kg |
 | $g$ | Gravitational acceleration | m/s² |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
 | Single Truss Self-Weight | 746.510 N | 1048.208 N |
 | Combined Truss Self-Weight | 1493.020 N | 2096.416 N |
 
-**Discussion:**
+**Discussion**
 
 The Warren configuration produces less gravitational loading
 due to its lower structural mass.
 
-**Joint Load Distribution**
+### 5. Joint Load Distribution
 
-**Purpose:**
 
 Distribute the self-weight of each structural member equally
 between its two connecting joints.
 
-**Equations:**
+**Equations**
 
 $$
 W_i = \frac{\rho A L_i g}{10^9}
@@ -206,7 +213,7 @@ $$
 | $C(j)$ | Set of members connected to joint j | — |
 | $P_{w,j}$ | Self-weight load at joint j | N |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -214,20 +221,19 @@ $$
 | Maximum Joint Self-Weight Load | 99.535 N | 96.201 N |
 | Total Joint Self-Weight Load | 746.510 N | 1048.208 N |
 
-**Discussion:**
+**Discussion**
 
 Distributing member self-weight to the connecting joints
 allows gravitational loading to be incorporated into the
 idealized pin-jointed truss model.
 
-**Combined Loading**
+### 6. Combined Loading
 
-**Purpose:**
 
 Determine the total external loading applied to each joint
 by combining pedestrian loading and structural self-weight.
 
-**Equations:**
+**Equations**
 
 $$
 P_j = P_{p,j} + P_{w,j}
@@ -245,7 +251,7 @@ $$
 | $J$ | Total number of joints | Dimensionless |
 | $P_{\text{total}}$ | Total applied load per truss | N |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -254,20 +260,19 @@ $$
 | Combined Load per Truss | 15746.510 N | 16048.208 N |
 | Increase in Loading | 4.98% | 6.99% |
 
-**Discussion:**
+**Discussion**
 
 Structural self-weight increases the total applied loading
 on both truss configurations and will be incorporated into
 the updated structural analysis.
 
-**Member Direction Coefficients**
+### 7. Member Direction Coefficients
 
-**Purpose:**
 
 Determine the directional components of each structural
 member using the established joint coordinates.
 
-**Equations:**
+**Equations**
 
 $$
 L_i = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
@@ -289,29 +294,28 @@ $$
 | $c_i$ | Horizontal direction coefficient | Dimensionless |
 | $s_i$ | Vertical direction coefficient | Dimensionless |
 
-**Representative Results:**
+**Representative Results**
 
-| Member Orientation | Horizontal Coefficient | Vertical Coefficient |
+| Member Orientation (representative) | Horizontal Coefficient | Vertical Coefficient |
 |:---|:---:|:---:|
 | Horizontal (+x) | 1.000 | 0.000 |
 | Vertical (+y) | 0.000 | 1.000 |
 | Ascending Diagonal (+x) | 0.500 | 0.866 |
 | Descending Diagonal (+x) | 0.500 | -0.866 |
 
-**Discussion:**
+**Discussion**
 
-The direction coefficients allow each axial member force
+The diagonal coefficients shown correspond to members inclined at 60° to the horizontal; other members use their actual joint coordinates. The direction coefficients allow each axial member force
 to be resolved into horizontal and vertical components
 for the construction of the equilibrium matrix.
 
-**Equilibrium Matrix Construction**
+### 8. Equilibrium Matrix Construction
 
-**Purpose:**
 
 Construct a system of linear equations representing
 static equilibrium at every joint in each truss.
 
-**Equations:**
+**Equations**
 
 $$
 \sum F_x = 0
@@ -352,7 +356,7 @@ Each joint contributes two equilibrium equations, while
 each structural member and support reaction contributes
 one unknown.
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -364,20 +368,18 @@ one unknown.
 | Matrix Rank | 18 | 32 |
 | Matrix Nullity | 0 | 0 |
 
-**Discussion:**
+**Discussion**
 
 Both equilibrium matrices are square and full rank,
-indicating that each system has a unique solution within
-the established structural model.
+indicating that each system has a unique solution within the established planar structural model.
 
-**Load Vector Construction**
+### 9. Load Vector Construction
 
-**Purpose:**
 
 Construct an external load vector containing the combined
 pedestrian and self-weight loading at each joint.
 
-**Equation:**
+**Equation**
 
 $$
 \mathbf{b}=
@@ -402,7 +404,7 @@ Downward external loads are transferred to the right-hand
 side of the equilibrium equations, resulting in positive
 vertical load magnitudes.
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -410,20 +412,19 @@ vertical load magnitudes.
 | Horizontal External Loading | 0 N | 0 N |
 | Total Vertical Load Magnitude | 15746.510 N | 16048.208 N |
 
-**Discussion:**
+**Discussion**
 
 The load vectors incorporate all modeled external loading
 and correspond to the joint ordering of their respective
 equilibrium matrices.
 
-**Member Force Analysis**
+### 10. Member Force Analysis
 
-**Purpose:**
 
 Determine the updated internal member forces and support
 reactions under combined pedestrian and self-weight loading.
 
-**Equations:**
+**Equations**
 
 $$
 \mathbf{A}\mathbf{x}=\mathbf{b}
@@ -448,13 +449,13 @@ The system of equations is solved directly using NumPy's
 linear algebra solver without explicitly calculating
 the matrix inverse.
 
-**Implementation:**
+**Implementation**
 
 ```python
 Solution = np.linalg.solve(Matrix, LoadVector)
 ```
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -465,21 +466,19 @@ Solution = np.linalg.solve(Matrix, LoadVector)
 | Maximum Compressive Force Magnitude | 9105.618 N | 9311.871 N |
 | Maximum Absolute Equilibrium Residual | 3.638 × 10⁻¹² N | 1.862 × 10⁻¹² N |
 
-**Discussion:**
+**Discussion**
 
-Both configurations demonstrate symmetrical support reactions
-and member force distributions. The negligible equilibrium
+Both configurations demonstrate symmetric support reactions. The negligible equilibrium
 residuals indicate numerical consistency within the
 computational model.
 
-**Updated Stress Analysis**
+### 11. Updated Stress Analysis
 
-**Purpose:**
 
 Determine the updated axial stresses and yield factors
 of safety using the computationally determined member forces.
 
-**Equations:**
+**Equations**
 
 $$
 \sigma_i=\frac{N_i}{A}
@@ -497,7 +496,7 @@ $$
 | $\sigma_y$ | Material yield strength | MPa |
 | $FS_{y,i}$ | Yield factor of safety | Dimensionless |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -507,19 +506,18 @@ $$
 | Required Factor of Safety | 2.000 | 2.000 |
 | Requirement Satisfied | Yes | Yes |
 
-**Discussion:**
+**Discussion**
 
 Both truss configurations satisfy the specified yield
 factor of safety under combined loading.
 
-**Updated Buckling Analysis**
+### 12. Updated Buckling Analysis
 
-**Purpose:**
 
 Evaluate the resistance of compressive members to Euler
 buckling under the updated loading conditions.
 
-**Equations:**
+**Equations**
 
 $$
 P_{cr,i}=\frac{\pi^2EI}{(KL_i)^2}
@@ -544,7 +542,7 @@ idealized pinned-pinned member conditions. Buckling
 factors of safety are evaluated only for members
 in compression.
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -555,21 +553,20 @@ in compression.
 | Required Factor of Safety | 2.000 | 2.000 |
 | Requirement Satisfied | Yes | Yes |
 
-**Discussion:**
+**Discussion**
 
 Both truss configurations satisfy the required Euler
 buckling factor of safety. However, buckling governs
 the structural design among the evaluated failure modes.
 
-**Updated Deflection Analysis**
+### 13. Updated Deflection Analysis
 
-**Purpose:**
 
 Determine the updated midspan deflection of each truss
 configuration under combined pedestrian and self-weight
 loading.
 
-**Equation:**
+**Equation**
 
 $$
 \delta_{\text{updated}}=
@@ -588,7 +585,7 @@ $$
 | $m$ | Number of representative members | Dimensionless |
 | $\delta_{\text{updated}}$ | Updated midspan deflection | mm |
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -598,20 +595,19 @@ $$
 | Allowable Deflection | 25.000 mm | 25.000 mm |
 | Requirement Satisfied | Yes | Yes |
 
-**Discussion:**
+**Discussion**
 
 Structural self-weight increases the midspan deflection
 of both configurations. However, both designs remain
 within the specified allowable deflection.
 
-**Final Computational Comparison**
+### 14. Final Computational Comparison
 
-**Purpose:**
 
 Compare the structural performance and material efficiency
 of both truss configurations to support final design selection.
 
-**Results:**
+**Results**
 
 | Parameter | Warren | Pratt |
 |:---|:---:|:---:|
@@ -629,7 +625,7 @@ of both truss configurations to support final design selection.
 | Midspan Deflection | 3.795 mm | 4.218 mm |
 | Structural Requirements Satisfied | Yes | Yes |
 
-**Discussion:**
+**Discussion**
 
 Both truss configurations satisfy the established yield,
 Euler buckling, and midspan deflection requirements under
@@ -640,18 +636,25 @@ fewer members, fewer joints, and reduced midspan deflection.
 The Pratt configuration demonstrates a higher minimum
 buckling factor of safety.
 
-**Final Design Selection**
+## Final design selection
 
-The Warren truss was selected based on its material efficiency, structural performance, and reduced complexity. Compared to the Pratt configuration the Warren truss shows:
+The Warren truss was selected because both configurations meet the modeled requirements, while the Warren design achieves:
 
-- 28.8% lower structural member mass.
-- 48.3% fewer structural members.
-- 43.8% fewer joints.
-- 10.0% lower midspan deflection.
+- **28.8% lower structural member mass.**
+- **48.3% fewer structural members.**
+- **43.8% fewer joints.**
+- **10.0% lower midspan deflection.**
 
-Pratt does provide a higher buckling FOS, but both configurations already satisfy the requiremnts therefore making Warren the more simple choice.
+The Pratt configuration provides a higher minimum buckling factor of safety (2.661 versus 2.379). However, the Warren configuration exceeds the required minimum of 2.0 and offers a simpler, lighter structural concept.
 
-**AI Usage and Disclosure**
-OpenAI's ChatGPT was used as a supplementry resource throughout this project to assist with reviewing engineering equations and mathematical equations.Developing, Debugging, and improving Python functions. Interpreting Computational results and identifying potential errors. Organizing and formatting technical documents. Improving readability of the project report.
+## Limitations and next steps
 
-The preliminary handwritten calculations, computational model developement and engineering desicions were performed by me with AI assitance when I became stuck. AI generated content was thoroughly reviewed before being incorperated.
+This is a coursework-level preliminary design, not a construction-ready bridge. The analysis assumes ideal pin joints, axial member forces, equal load sharing between the side trusses, and pinned-pinned Euler buckling. The reported mass covers the two modeled trusses rather than the complete bridge. Decking, connections, transverse bracing, out-of-plane stability, local buckling, and other load cases require further evaluation before a real structure could be designed or fabricated.
+
+The next step is to develop the CAD assembly and investigate connection details and three-dimensional stability.
+
+## AI usage and disclosure
+
+OpenAI’s ChatGPT was used as a supplementary resource to review equations, assist with developing and debugging Python functions, interpret computational results, identify potential errors, and improve the organization and readability of the report and portfolio page.
+
+I performed the preliminary handwritten calculations, developed the computational model, and made the engineering design decisions with AI assistance when needed. The analysis remains my responsibility; AI-assisted editing and formatting do not constitute independent engineering validation.
