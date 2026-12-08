@@ -1,79 +1,56 @@
 # AI Usage and Supporting Documentation
-**Project:** Warren and Pratt Truss Bridge Design  
+
 **Student:** Kai Holland  
-**Course:** Statics and Mechanics of Materials  
-**Tool:** OpenAI ChatGPT  
+**Project:** Warren and Pratt pedestrian truss bridge design  
+**AI tool:** OpenAI ChatGPT  
 **Period:** December 2026
 
-## Scope and status
+## Scope and evidence
 
-AI was used during the structural analysis, Python implementation, interpretation of results, report preparation, and portfolio presentation. This record distinguishes verbatim prompts available in the conversation from reconstructed summaries of earlier interactions. It is a partial disclosure, not a complete transcript. Before submission, the student must append missing original prompts, outputs, follow-up exchanges, and evidence of their own verification. No undocumented verification is asserted.
+The assignment strongly discourages AI use and requires supporting documentation of prompts, outputs, iterations, and verification. This record indexes all four transcript exports supplied by the student. The separate submission package contains appendices that reproduce those files without edits, including unsuccessful attempts, AI responses, pasted code, and terminal output. Line references below use the original files' 1-based physical line numbers. Some exchanges reference images, documents or selected text whose original contents are not included in the exports. The record should therefore be supplemented with any missing attachments or exchanges before submission. It does not establish that AI use was permitted.
 
-## 1. Preliminary calculations and numerical checks
+AI assistance extended beyond tutoring and proofreading: it included numerical calculations, suggestions on design decisions, implementation examples, direct code rewrites, interpretation of results, and drafting substantial portions of the technical report. The initial request was “I dont want you to build anything, I just want you to help me make it” (Appendix 1, line 1). Later requests expanded the scope of assistance.
 
-- **Original prompt:** Not recovered; attach the original exchange. 
-- **AI output (summary, not verbatim):** Assistance with truss equilibrium, member forces, virtual work, and comparison of deflection with the allowable limit. Reported preliminary deflections were 3.606 mm (Warren) and 3.915 mm (Pratt).
-- **Iteration:** The analysis was extended to include structural self-weight and updated member forces. AI subsequently reported updated deflections of 3.795 mm and 4.218 mm, respectively.
-- **Use:** Numerical checks and interpretation of the design requirements.
-- **Verification evidence available:** The handwritten calculations and Python source linked below contain the analysis and reported results. Their existence does not demonstrate independent verification.
-- **Student verification to document:** Compare actual and virtual member forces with hand calculations; recompute the virtual-work sum; record units, differences, and any corrections.
+## Evidence index
 
-## 2. Python development and debugging
+Each entry points to the original prompts, responses and follow-ups in the accompanying appendices. Descriptions below are summaries unless enclosed in quotation marks. AI confirmation is not independent student verification.
 
-- **Original prompt:** Not recovered; attach the original exchange.
-- **AI output (summary, not verbatim):** Identified a case-sensitive variable naming error (`Values` versus `values`) that caused a NameError and suggested correcting dictionary unpacking. AI also assisted with interpretation of the virtual-work implementation.
-- **Iteration:** The analysis expanded to mass, self-weight, joint load distribution, equilibrium matrices, updated stress, buckling, and deflection.
-- **Use:** Assistance with computational implementation and troubleshooting.
-- **Verification evidence available:** The published Python source includes a NumPy linear system solver and reports equilibrium residuals. The report states residuals of 3.638 × 10⁻¹² N (Warren) and 1.862 × 10⁻¹² N (Pratt).
-- **Student verification to document:** Attach the original error, corrected code, execution output, and an independently calculated example. Check matrix rank, force balance, symmetry, and the consistency of the member data. Residuals establish consistency of the equations as implemented, not correctness of the physical model.
+| Activity | Original record (appendix: lines) | AI output and iteration | Verification evidence and limits |
+|---|---|---|---|
+| Requirements, concept selection and geometry | 1: 1–688, 690–879, 1541–1600 | AI supplied roadmap, equations, truss comparison and height calculation. Student sketched the Warren truss and proposed four equilateral triangles. AI corrected the member count from 10 to 15. | Student counted nine joints and calculated 45 m total length; AI corrected the chord count. Sketch itself is referenced, not reproduced in the transcript. |
+| Geometry and pedestrian loading | 1: 2231–2914 | AI reviewed geometry and tributary loading, including 15 kN per side truss. | Student reported 63.186 m for Pratt and corrected Warren end/interior loads to 1.875/3.75 kN. |
+| Actual member forces | 1: 3448–3553, 5103–5820 | AI supplied equilibrium guidance and corrected a force sign. Student provided individual force results. | Student calculated AB magnitude 6.495 kN, AC tension 3.2475 kN, and Pratt member results. AI corrected AB to compression under the assumed tension convention. |
+| Material and cross-section | 1: 7586–7605, 8727–8745, 9345–9415, 9760–9815, 11162–11189 | Student asked AI to crunch specific strength/stiffness numbers; AI provided numerical assistance, checked minimum areas and Euler buckling, and challenged an inertia result. | Student reported minimum area 72.17 mm², Pratt minimum inertia 1.9744×10⁵ mm⁴, and Euler load 21659 N. AI checked these; original material source and final arithmetic still need student review. |
+| Preliminary deflection and virtual work | 1: end of transcript; 2: 1–37, 134–181, 246–460 | AI corrected case-sensitive Python variable names, supplied equations, reviewed virtual joint forces, and explained rounding of −1.154 versus −1.155. | Student ran Warren code and pasted eight contributions totaling 3.606 mm. Student challenged rounding in member DF. This documents iteration rather than independent confirmation of every coefficient. |
+| Mass calculation | 2: 1490–1565 | AI corrected the mm³-to-m³ conversion to divide by 10⁹ and provided a corrected function. | Student pasted execution results of 76.097 and 106.851 kg per truss. AI cross-checked using total member length. |
+| Self-weight and connectivity | 2: 1565–3127 | AI assisted with self-weight, joint load distribution, member dictionaries, and geometry. Student supplied successive code and outputs. | See original transcript for the individual checks; the final report still requires comparison against the actual script output. |
+| Direction coefficients and debugging | 3: 1–292 | AI suggested tolerance and zero-length checks; student wrote function, encountered UnboundLocalError, and AI advised moving the check after coefficient assignment. | Student reran code and posted all 44 direction coefficients (3: 213–262). This confirms execution and provides a record of numerical results. |
+| Equilibrium matrices and member solver | 3: 293–2397 | AI helped construct and explain the equilibrium system and NumPy solution; student iterated on code and output. | Student posted equilibrium residuals 3.638×10⁻¹² N and 1.862×10⁻¹² N (3: 2079, 2116). Full rank and symmetric reactions are model consistency checks. At 3: 2389–2397, student asked to skip a separate pedestrian-only comparison against hand results; that independent comparison was not documented as performed. |
+| Updated stress, buckling and deflection | 3: 2398–2922 | AI advised on stress and buckling, diagnosed incorrect member indexing and missing virtual-work factors, then provided a replacement UpdatedDeflectionCalc function after “Can you just rewrite it for me?” (3: 2830–2852, approximate exchange). | Student pasted updated deflections 3.795 and 4.218 mm (3: 2854–2889). These are execution outputs from AI-assisted code, not independent validation. |
+| Report organization and direct drafting | 3: 3110–3808; 4: 11–154, 154–249 and following sections | AI assisted in structuring the report, formatted equations and tables, drafted Structural Mass and then the remaining computational sections after “Okay wait can you just fill in the rest” (4: 245). | Student supplied a draft and requested review; AI-generated prose and tables should be checked against source calculations and rewritten where required by course rules. |
+| Report review and corrections | 4: 880–1074 | AI identified a reported Pratt maximum joint self-weight discrepancy (96.201 vs 83.759 N), proposed sign convention clarification, limitations and a revised conclusion; supplied an AI disclosure paragraph. | This is an AI review finding, not a verified correction. Check the current Python output and report before changing or accepting the value. AI explicitly stated it did not rerun the entire solver. |
 
-## 3. Report writing and review
+## Subsequent portfolio and disclosure work
 
-- **Original prompts (verbatim):** “Okay, and do you mind helping to write this, I am so close to being done”; “Okay wait can you just fill in the rest”; “Okay just double check to make sure this is good”; “Oh I also need an AI usage part”.
-- **AI output:** Earlier full responses were not recovered. AI assisted with writing and reviewing sections of the technical report, including computational methodology and discussion of results. Attach complete responses.
-- **Iteration:** The report was expanded and subsequently reviewed and reformatted for the portfolio.
-- **Use:** Drafting, organization, wording, and technical interpretation; assistance was not limited to grammar.
-- **Student verification to document:** Identify which sections were AI-drafted, what was retained or revised, and how each technical claim was checked against the calculations and code.
+These interactions occurred after the supplied exports and are recorded separately here.
 
-## 4. Portfolio formatting
+- **Prompt:** “This is the site, can you go thrpough and fix it, and reformat it” (with the project URL). **Output/iteration:** AI rewrote the page, reorganized the results, corrected links and created an illustrative schematic. [Commit](https://github.com/C3ntered/Portfolio/commit/0211c15f6151401462f0e295c13341e8cadd5710). **Verification:** commit succeeded; live rendering and original calculations were not independently verified.
+- **Prompt:** “Okay Latex is still not rendering well. Also how should I include my assembaly of my truss (very simple drawing)”. **Output/iteration:** AI added MathJax and converted inline delimiters. [Layout commit](https://github.com/C3ntered/Portfolio/commit/9cce1d19e3bdeace95a1a6fbcfc531823a7f11de), [notation commit](https://github.com/C3ntered/Portfolio/commit/7c3c53a608a9531a020265ea7a70953e27dd7c5a). **Verification:** source commits succeeded; live rendering was not checked.
+- **Prompt:** “Okay here is the Truss CAD, also dont forget to add the python file connection”. **Output/iteration:** AI added a conceptual assembly description and links to source code and calculations. [Commit](https://github.com/C3ntered/Portfolio/commit/dd2895dd1848ef89299bbf55a8eb55db93a24c7f). **Verification:** commit succeeded; AI could not upload the supplied CAD image.
+- **Prompt:** “Oh also add an AI disclosure document. AI usage is strongly discouraged for this assignment. For any instances of AI usage, supporting documentation with information such as the prompt you used, the output, how you iterated on the answers given by AI and how you verified them must be provided.” **Output:** AI created an initial partial disclosure. [Commit](https://github.com/C3ntered/Portfolio/commit/ada2b2e366f7661d344dfdbedbdddb2f4212e583). **Iteration:** Student supplied four transcript exports and AI created this indexed disclosure and supporting archive. **Verification:** student review pending.
 
-- **Original prompt (verbatim):** “This is the site, can you go thrpough and fix it, and reformat it”.
-- **AI output (verbatim excerpt):** “I retained all 14 detailed computational analysis sections, including your equations, variable definitions, and numerical results.”
-- **Iteration:** AI edited the project Markdown directly in GitHub, moved the results to the beginning, restructured headings, improved prose, added limitations, and generated an illustrative cover schematic.
-- **Verification:** GitHub recorded the changes. The assistant explicitly stated that it had not independently recalculated the original numerical results or verified the deployed rendering.
-- **Supporting output:** [Portfolio editing commit](https://github.com/C3ntered/Portfolio/commit/0211c15f6151401462f0e295c13341e8cadd5710).
+## Original transcript appendices (separate submission package)
 
-## 5. Mathematical notation and rendering
-
-- **Original prompt (verbatim):** “Okay Latex is still not rendering well. Also how should I include my assembaly of my truss (very simple drawing)”
-- **AI output (verbatim excerpt):** “Added MathJax support.” and “Corrected 73 inline mathematical expressions.”
-- **Iteration:** AI added an opt-in MathJax configuration and normalized inline delimiters.
-- **Verification:** Source commits succeeded; live rendering was not independently verified. The student should inspect rendered equations against the original equations.
-- **Supporting outputs:** [MathJax layout change](https://github.com/C3ntered/Portfolio/commit/9cce1d19e3bdeace95a1a6fbcfc531823a7f11de), [notation change](https://github.com/C3ntered/Portfolio/commit/7c3c53a608a9531a020265ea7a70953e27dd7c5a).
-
-## 6. CAD documentation and source links
-
-- **Original prompt (verbatim):** “Okay here is the Truss CAD, also dont forget to add the python file connection”.
-- **AI output (verbatim excerpt):** “I found your original Python analysis file in the repository at `assets/Calcs/calcs.py`”.
-- **Iteration:** AI added the conceptual CAD description and links to the original Python script and handwritten calculations.
-- **Verification:** GitHub recorded the source changes. AI could not upload the supplied CAD image; it did not create the student's actual CAD assembly.
-- **Supporting output:** [CAD description and source-link commit](https://github.com/C3ntered/Portfolio/commit/dd2895dd1848ef89299bbf55a8eb55db93a24c7f).
-
-## 7. Preparation of this disclosure
-
-- **Original prompt (verbatim):** “Oh also add an AI disclosure document. AI usage is strongly discouraged for this assignment. For any instances of AI usage, supporting documentation with information such as the prompt you used, the output, how you iterated on the answers given by AI and how you verified them must be provided.”
-- **AI output:** This disclosure draft and the associated portfolio link.
-- **Iteration and verification:** Student review pending. The draft itself is AI-assisted and must be checked against the full original conversation history.
+1. Appendix-1.txt — initial design, hand calculations, preliminary deflection coding (13,270 lines).
+2. Appendix-2.txt — deflection debugging, virtual work, mass/self-weight and geometry dictionaries (3,127 lines).
+3. Appendix-3.txt — direction coefficients, equilibrium solver, updated calculations, report planning (3,808 lines).
+4. Appendix-4.md — technical report drafting, review and AI disclosure (1,074 lines).
 
 ## Supporting engineering artifacts
 
-- [Handwritten calculations (PDF)](https://c3ntered.github.io/Portfolio/assets/Calcs/HandCalculations.pdf)
-- [Original Python source](https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/calcs.py)
-- [Bridge design report and results](https://c3ntered.github.io/Portfolio/projects/BridgeDesign/)
-- [Report source and revision history](https://github.com/C3ntered/Portfolio/commits/main/_projects/BridgeDesign.md)
+- [Handwritten calculations](https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/HandCalculations.pdf)
+- [Python source](https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/calcs.py)
 
-## Required completion before submission
+## Student review before submission
 
-For every missing interaction, append the original prompt, complete AI output (or clearly labeled relevant excerpt with full transcript attached), follow-up prompts and corrections, the portion used in the submission, and actual verification evidence. Record unsuccessful or incorrect AI outputs as well as accepted outputs. Do not substitute reconstructed wording for original transcripts or describe planned checks as completed checks.
-
-This document does not establish that AI use was permitted or that the assignment's documentation requirement has been fully satisfied. The student must review the course policy and submit the required supporting records.
+Confirm which AI suggestions and generated code were incorporated; attach missing source images and any later exchanges not in the exports; document the actual independent verification performed, including comparison of member forces against handwritten values and reconciliation of the Pratt joint-load discrepancy. Do not mark a proposed check as completed unless it was actually done. Review the disclosure itself for accuracy and follow the instructor's submission requirements. The supplied transcripts contain local environment information and are not published in this public repository; they are supplied separately to the student for submission.
