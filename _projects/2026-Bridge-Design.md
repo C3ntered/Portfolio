@@ -17,15 +17,6 @@ imagealt: Conceptual Warren truss schematic with pin and roller supports and a 1
 
 As part of my statics and mechanics of materials coursework at Cornell University, I evaluated two planar truss configurations for a 12 m pedestrian bridge. I combined hand calculations with a Python-based structural model to compare material efficiency, axial stress, Euler buckling, and midspan deflection under pedestrian loading and truss self-weight.
 
-**Outcome:** I selected the Warren truss because it met the modeled requirements with fewer members, lower structural mass, and less midspan deflection than the Pratt alternative.
-
-| Key result | Selected Warren design |
-|:---|---:|
-| Applied pedestrian load (bridge) | 30 kN |
-| Combined mass of two side trusses | 152.194 kg |
-| Minimum buckling factor of safety | 2.379 |
-| Midspan deflection with self-weight | 3.795 mm |
-
 ## Design requirements
 
 | Parameter | Requirement |
@@ -43,10 +34,10 @@ The analysis assumes two identical side trusses sharing the pedestrian load equa
 
 ## Plan
 
-1. **Concept screening:** Compare truss geometries, material requirements, and fabrication complexity; select Warren and Pratt configurations for analysis.
-2. **Hand calculations:** Establish geometry, check static determinacy, calculate support reactions and axial member forces, and evaluate material selection, buckling, and deflection using virtual work.
-3. **Computational analysis:** Use Python and NumPy to incorporate member self-weight, assemble the joint equilibrium matrix, solve for updated forces, and evaluate stress, buckling, and deflection.
-4. **Design selection:** Compare performance and material efficiency, then visualize the selected geometry in a conceptual CAD assembly.
+1. Compare truss geometries, material requirements, and fabrication complexity; select Warren and Pratt configurations for analysis.
+2. Establish geometry, check static determinacy, calculate support reactions and axial member forces, and evaluate material selection, buckling, and deflection using virtual work.
+3. Use Python and NumPy to incorporate member self-weight, assemble the joint equilibrium matrix, solve for updated forces, and evaluate stress, buckling, and deflection.
+4. Compare performance and material efficiency, then visualize the selected geometry in a conceptual CAD assembly.
 
 <div class="d-flex flex-wrap gap-2 my-3">
   <a class="btn btn-outline-secondary" href="{{ '/assets/Calcs/HandCalculations.pdf' | relative_url }}"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Handwritten calculations</a>
@@ -643,12 +634,12 @@ buckling factor of safety.
 
 ## Final design selection
 
-The Warren truss was selected because both configurations meet the modeled requirements, while the Warren design achieves:
+I chose the Warren truss because both configurations met the modeled requirements, while the Warren design achieves:
 
-- **28.8% lower structural member mass.**
-- **48.3% fewer structural members.**
-- **43.8% fewer joints.**
-- **10.0% lower midspan deflection.**
+- 28.8% lower structural member mass.
+- 48.3% fewer structural members.
+- 43.8% fewer joints.
+- 10.0% lower midspan deflection.
 
 The Pratt configuration provides a higher minimum buckling factor of safety (2.661 versus 2.379). However, the Warren configuration exceeds the required minimum of 2.0 and offers a simpler, lighter structural concept.
 
