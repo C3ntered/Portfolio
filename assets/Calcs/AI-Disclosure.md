@@ -50,7 +50,3 @@ These interactions occurred after the supplied exports and are recorded separate
 
 - [Handwritten calculations](https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/HandCalculations.pdf)
 - [Python source](https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/calcs.py)
-
-## Student review before submission
-
-Confirm which AI suggestions and generated code were incorporated; attach missing source images and any later exchanges not in the exports; document the actual independent verification performed, including comparison of member forces against handwritten values and reconciliation of the Pratt joint-load discrepancy. Do not mark a proposed check as completed unless it was actually done. Review the disclosure itself for accuracy and follow the instructor's submission requirements. The supplied transcripts contain local environment information and are not published in this public repository; they are supplied separately to the student for submission.
