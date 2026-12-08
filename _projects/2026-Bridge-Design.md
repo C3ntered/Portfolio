@@ -651,6 +651,8 @@ The next step is to refine the conceptual CAD assembly and investigate connectio
 
 ## AI usage and disclosure
 
-OpenAI’s ChatGPT was used as a supplementary resource to review equations, assist with developing and debugging Python functions, interpret computational results, identify potential errors, and improve the organization and readability of the report and portfolio page.
+OpenAI ChatGPT assisted with structural calculations, design guidance, Python debugging and code generation, interpretation of computational results, direct drafting of technical report sections, and portfolio formatting.
 
-I performed the preliminary handwritten calculations, developed the computational model, and made the engineering design decisions with AI assistance when needed. The analysis remains my responsibility; AI-assisted editing and formatting do not constitute independent engineering validation.
+[View detailed AI usage and supporting documentation](https://github.com/C3ntered/Portfolio/blob/main/assets/Calcs/AI-Disclosure.md)
+
+The disclosure indexes the original conversation transcripts, including prompts, AI outputs, iterations and documented verification. Full transcript appendices are retained separately for the assignment submission. AI confirmation and numerical equilibrium checks are not substitutes for independent engineering verification.
