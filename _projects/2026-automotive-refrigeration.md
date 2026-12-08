@@ -6,7 +6,7 @@ technologies:
   - Thermodynamics
   - Refrigeration Cycle Analysis
   - Engineering Calculations
-  - Excel
+  - Desmos Calculator
 featured: false
 image: /assets/images/refrigeration-cycle.svg
 imagealt: Four-component automotive vapor-compression refrigeration cycle
@@ -15,8 +15,7 @@ imagealt: Four-component automotive vapor-compression refrigeration cycle
 ## Project overview
 
 **Course:** MAE 2210 — Engineering Thermodynamics, Cornell University  
-**Date:** December 2026  
-**Status:** Draft portfolio write-up
+**Date:** December 2026
 
 The objective was to evaluate the conversion of an automotive air-conditioning system from R-134a to R-1234yf while maintaining the original cooling capacity and saturation temperatures. The analysis compares operating pressures, refrigerant flow, compressor requirements and cooling performance.
 
@@ -76,15 +75,13 @@ Values are rounded to match the handwritten calculations. Absolute enthalpies fo
 
 The lower refrigerating effect increases the required mass flow. At fixed speed and volumetric efficiency, the compressor requires approximately 14.58% greater displacement. The expansion valve may require resizing or recalibration to accommodate the higher mass flow and changed pressure differential. Compressor power increases while COP decreases, and the condenser must reject additional heat.
 
-This is a simplified thermodynamic comparison, not a validated retrofit design. Actual component selection would require compressor maps, heat exchanger performance, refrigerant compatibility and safety considerations.
+**Note** (Included from Project Document): This is a simplified thermodynamic comparison, not a validated retrofit design. Actual component selection would require compressor maps, heat exchanger performance, refrigerant compatibility and safety considerations.
 
 ## Supporting documentation
 
 **Hand calculations (Parts A–D):** Original handwritten PDF, December 7, 2026. PDF attachment pending upload.
 
-<!-- Once uploaded to assets/documents/refrigeration-hand-calculations.pdf, uncomment:
 <p><a href="{{ '/assets/documents/refrigeration-hand-calculations.pdf' | relative_url }}">View handwritten calculations (PDF)</a></p>
--->
 
 ## References
 
